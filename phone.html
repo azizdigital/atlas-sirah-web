@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Sirah - Set up this device</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/css/app.css">
+<style>
+  body { overflow: auto; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 18px 16px 34px; }
+  .logo { height: 72px; background: url('/assets/img/logo-full-dark.png') center / contain no-repeat; margin: 6px 0 14px; }
+  :root[data-theme="light"] .logo { background-image: url('/assets/img/logo-full-light.png'); }
+  h1 { font-size: 19px; text-align: center; margin-bottom: 4px; }
+  .lede { text-align: center; color: var(--ink-3); font-size: 13px; margin-bottom: 16px; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+  .tabs button { flex: 1; padding: 9px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--ink); font-weight: 600; cursor: pointer; }
+  .tabs button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .card2 { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+  .card2 h2 { font-size: 15px; margin-bottom: 8px; }
+  ol { padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  li + li { margin-top: 4px; }
+  .big { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; padding: 13px; border-radius: 12px; border: 0; background: var(--brand); color: var(--brand-ink); font-weight: 700; font-size: 15px; text-decoration: none; margin: 6px 0; }
+  .big.alt { background: var(--panel-2); color: var(--ink); border: 1px solid var(--line-2); }
+  .imp { color: var(--warn); font-weight: 600; }
+  .foot { text-align: center; font-size: 11px; color: var(--ink-3); margin-top: 16px; }
+</style>
+<style>html[lang=ms] .en{display:none}html:not([lang=ms]) .bm{display:none}.lt{position:fixed;top:12px;right:12px;display:flex;gap:2px;padding:3px;border-radius:10px;border:1px solid rgba(127,140,170,.35);background:rgba(127,140,170,.12)}.lt button{border:0;background:transparent;color:inherit;font:700 12px system-ui;padding:6px 9px;border-radius:7px;cursor:pointer}.lt button[aria-pressed=true]{background:#2f7cf6;color:#fff}</style></head>
+<body>
+<div class="lt" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="bm">BM</button></div>
+<div class="wrap">
+  <div class="logo" role="img" aria-label="Atlas Sirah"></div>
+  <h1><span class="en">Set up this phone or tablet</span><span class="bm">Setup phone atau tablet ini</span></h1>
+  <p class="lede"><span class="en">Two steps. You only do this once. After that Atlas Sirah works without Wi-Fi.</span><span class="bm">Dua langkah. Buat sekali sahaja. Selepas itu Atlas Sirah berfungsi tanpa Wi-Fi.</span></p>
+
+  <div class="card2">
+    <h2><span class="en">Step 1 · Trust the certificate</span><span class="bm">Langkah 1 · Percayai sijil</span></h2>
+    <p class="muted" style="margin-bottom:10px"><span class="en">Atlas Sirah has its <b>own</b> certificate, <b>"Atlas Sirah Local CA"</b>. Install it once. It can sit beside certificates of other local apps. Already installed? Skip to step 2.</span><span class="bm">Atlas Sirah ada sijil <b>sendiri</b>, <b>"Atlas Sirah Local CA"</b>. Pasang sekali sahaja. Ia boleh wujud bersama sijil app tempatan lain. Dah pasang? Terus ke langkah 2.</span></p>
+    <a class="big" href="/atlassirah-ca.crt" download="atlassirah-ca.crt"><span class="en">Download certificate</span><span class="bm">Muat turun sijil</span></a>
+    <div class="tabs" role="group">
+      <button data-os="ios" aria-pressed="true">iPhone / iPad</button>
+      <button data-os="android" aria-pressed="false">Android</button>
+    </div>
+    <ol data-for="ios">
+      <li><span class="en">Tap <b>Download certificate</b> above, then <b>Allow</b>.</span><span class="bm">Tekan <b>Muat turun sijil</b> di atas, kemudian <b>Allow</b>.</span></li>
+      <li><span class="en">Open <b>Settings</b> → <b>Profile Downloaded</b> (at the top) → <b>Install</b> → passcode → <b>Install</b>.</span><span class="bm">Buka <b>Settings</b> → <b>Profile Downloaded</b> (di atas) → <b>Install</b> → passcode → <b>Install</b>.</span></li>
+      <li class="imp"><span class="en">Do not skip: Settings → General → About → Certificate Trust Settings → turn ON <b>Atlas Sirah Local CA</b> → Continue.</span><span class="bm">Jangan langkau: Settings → General → About → Certificate Trust Settings → hidupkan <b>Atlas Sirah Local CA</b> → Continue.</span></li>
+    </ol>
+    <ol data-for="android" hidden>
+      <li><span class="en">Tap <b>Download certificate</b> above.</span><span class="bm">Tekan <b>Muat turun sijil</b> di atas.</span></li>
+      <li><span class="en">Settings → Security &amp; privacy → Encryption &amp; credentials → <b>Install a certificate</b> → <b>CA certificate</b> → Install anyway → pick <b>atlassirah-ca.crt</b>. Check: Settings → search "trusted credentials" → tab <b>User</b>.</span><span class="bm">Settings → Security &amp; privacy → Encryption &amp; credentials → <b>Install a certificate</b> → <b>CA certificate</b> → Install anyway → pilih <b>atlassirah-ca.crt</b>. Semak: Settings → cari "trusted credentials" → tab <b>User</b>.</span></li>
+      <li><span class="en">Menus differ by brand: search Settings for <b>"certificate"</b>. If it asks for a <i>private key</i>, you chose the wrong slot - go back and choose <b>CA certificate</b>.</span><span class="bm">Menu berbeza ikut jenama: cari <b>"certificate"</b> dalam Settings. Kalau ia minta <i>private key</i>, anda pilih tempat yang salah - kembali dan pilih <b>CA certificate</b>.</span></li>
+    </ol>
+  </div>
+
+  <div class="card2">
+    <h2><span class="en">Step 2 · Open Atlas Sirah</span><span class="bm">Langkah 2 · Buka Atlas Sirah</span></h2>
+    <a class="big" id="openApp" href="#"><span class="en">Open Atlas Sirah</span><span class="bm">Buka Atlas Sirah</span></a>
+    <ol>
+      <li><span class="en">The address must open with <b>no warning</b>. A red "Not secure" warning means step 1 is not complete.</span><span class="bm">Alamat mesti dibuka <b>tanpa amaran</b>. Amaran merah "Not secure" bermakna langkah 1 belum selesai.</span></li>
+      <li><span class="en">Wait until the bar shows <b>"Ready to use offline"</b>.</span><span class="bm">Tunggu sehingga bar tunjuk <b>"Ready to use offline"</b>.</span></li>
+      <li><span class="en">Install: iPhone / iPad → <b>Share</b> → <b>Add to Home Screen</b>. Android → <b>Install</b>.</span><span class="bm">Pasang: iPhone / iPad → <b>Share</b> → <b>Add to Home Screen</b>. Android → <b>Install</b>.</span></li>
+      <li><span class="en">Test: turn Wi-Fi off and open Atlas Sirah from the Home Screen.</span><span class="bm">Uji: matikan Wi-Fi dan buka Atlas Sirah dari Home Screen.</span></li>
+    </ol>
+  </div>
+  <div class="foot" lang="en">© 2026 Aziz Mohamad | Faith Development Division</div>
+</div>
+<script>
+(function () {
+  var host = location.hostname;
+  fetch('/api/info', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return { ports: { https: 30112 } }; }).then(function (d) {
+    document.getElementById('openApp').href = 'https://' + host + ':' + ((d.ports && d.ports.https) || 30112) + '/';
+  });
+  var android = /Android/i.test(navigator.userAgent);
+  function show(os) {
+    [].forEach.call(document.querySelectorAll('[data-os]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-os') === os)); });
+    [].forEach.call(document.querySelectorAll('[data-for]'), function (o) { o.hidden = o.getAttribute('data-for') !== os; });
+  }
+  [].forEach.call(document.querySelectorAll('[data-os]'), function (b) { b.onclick = function () { show(b.getAttribute('data-os')); }; });
+  show(android ? 'android' : 'ios');
+})();
+</script>
+<script>(function(){function g(){/* 1.4.0: follow the app's own language (as_lang) first */try{var v=localStorage.getItem('as_lang')||localStorage.getItem('oim_lang');return v==='bm'?'bm':'en'}catch(e){return /^ms/i.test(navigator.language)?'bm':'en'}}function s(l,save){if(save)try{localStorage.setItem('oim_lang',l);localStorage.setItem('as_lang',l)}catch(e){}document.documentElement.lang=l==='bm'?'ms':'en';[].forEach.call(document.querySelectorAll('[data-l]'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-l')===l))})}var b=document.querySelector('.lt');if(b)b.onclick=function(e){var t=e.target.closest('[data-l]');if(t)s(t.getAttribute('data-l'),1)};s(g())})();</script></body>
+</html>
