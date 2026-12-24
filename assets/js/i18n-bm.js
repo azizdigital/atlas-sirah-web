@@ -2,6 +2,7 @@
    APP_BM: exact English text -> BM.   APP_BM_RX: [pattern, replacement] for text with numbers or names.
    Add a line here for every new English text in index.html / app.js / pwa.js. */
 window.APP_BM = {
+  "A new version is ready.": "Versi baru sudah sedia.",
   "Action": "Tindakan",
   "Applies to every module.": "Untuk semua modul.",
   "Back to Home": "Kembali ke Utama",

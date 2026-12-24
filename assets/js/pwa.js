@@ -19,7 +19,27 @@
   function panel(on) { panelOn = !!on; var p = $('dlPanel'); if (p) p.classList.toggle('on', panelOn); }
   function S() { return window.OIMShell || { toast: function () {}, ask: function () { return Promise.resolve(); }, banner: function () {} }; }
 
-  navigator.serviceWorker.register('sw.js').catch(function () {});
+  /* 1.9.2: updateViaCache none = precache-manifest.js is also checked fresh (GitHub Pages lets it sit in the HTTP cache) */
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+    /* 1.9.2: a new version is still applied only when the user taps, but a banner now says that it is there */
+    function offer() {
+      if (!reg.waiting || !navigator.serviceWorker.controller) return;
+      S().banner('A new version is ready.', 'Update now', function () {
+        var done = false, go = function () { if (!done) { done = true; location.reload(); } };
+        navigator.serviceWorker.addEventListener('controllerchange', go);
+        if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+        setTimeout(go, 4000);
+      }, '');
+    }
+    function watch(w) { if (w) w.addEventListener('statechange', function () { if (w.state === 'installed') offer(); }); }
+    offer(); watch(reg.installing);
+    reg.addEventListener('updatefound', function () { watch(reg.installing); });
+    var last = Date.now();   /* the installed app stays open for days on iPad: look again when it comes back to the front */
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState !== 'visible' || Date.now() - last < 600000) return;
+      last = Date.now(); reg.update().catch(function () {});
+    });
+  }).catch(function () {});
   $('updBtn').hidden = false;
 
   /* ---------- offline status chip (always visible in the top bar) ---------- */
